@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Atlas Signal — KC Northland Home Signal</title>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0d1424; --text:#eef3fb; --muted:#9fb0c9;
+  --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.10); --stroke:rgba(255,255,255,.14);
+  --cyan:#38bdf8; --amber:#f59e0b; --green:#34d399; --rose:#fb7185;
+  --shadow:0 10px 40px rgba(0,0,0,.45); --radius:22px;
+}
+html[data-theme="light"]{
+  --bg:#e8eef7; --bg2:#f6f9fd; --text:#0b1220; --muted:#4b5b73;
+  --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.8); --stroke:rgba(15,23,42,.12);
+  --shadow:0 10px 30px rgba(30,50,90,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Segoe UI,Roboto,sans-serif;
+  color:var(--text); background:var(--bg); min-height:100vh;
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(56,189,248,.22), transparent 60%),
+    radial-gradient(700px 500px at 110% 10%, rgba(245,158,11,.16), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(99,102,241,.18), transparent 60%);
+  background-attachment:fixed;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+a{color:var(--cyan)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  background:color-mix(in srgb, var(--bg) 60%, transparent);border-bottom:1px solid var(--stroke);
+}
+.top .row{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#04121d;
+  background:linear-gradient(135deg,var(--cyan),#818cf8 60%,var(--amber));box-shadow:0 0 24px rgba(56,189,248,.35)}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--stroke);background:var(--glass);color:var(--text);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+nav.desk{display:none;gap:6px}
+nav.desk button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:15px;cursor:pointer}
+nav.desk button.active{background:var(--glass2);color:var(--text);box-shadow:inset 0 0 0 1px var(--stroke)}
+.hero{padding:22px 0 6px}
+.hero h1{margin:0;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.glass{
+  background:linear-gradient(160deg,var(--glass2),var(--glass));
+  border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  position:relative;overflow:hidden;
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 35%);}
+.card{padding:18px;margin:14px 0}
+h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.cap{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.4}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:16px;background:rgba(127,127,127,.12);border:1px solid var(--stroke);margin:10px 0 14px}
+.seg button{flex:1 1 auto;border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button.active{background:var(--glass2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.18), inset 0 0 0 1px var(--stroke)}
+.seg button .n{opacity:.7;font-weight:500;margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:14px;border-radius:18px;background:rgba(127,127,127,.10);border:1px solid var(--stroke)}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.stat .s{font-size:13px;color:var(--muted);margin-top:2px}
+.stat.big .v{font-size:44px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.day{padding:12px;border-radius:16px;background:rgba(127,127,127,.10);border:1px solid var(--stroke);text-align:center}
+.day .d{font-size:13px;color:var(--muted)}
+.bars{height:70px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0 4px}
+.bars i{display:block;width:14px;border-radius:6px}
+.bars .hi{background:linear-gradient(180deg,var(--amber),rgba(245,158,11,.4))}
+.bars .lo{background:linear-gradient(180deg,var(--cyan),rgba(56,189,248,.35))}
+.day .hl{font-size:14px}.day .hl b{color:var(--amber)} .day .hl span{color:var(--cyan)}
+.rowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(56,189,248,.28),rgba(56,189,248,.14));color:var(--text);
+  padding:11px 16px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--stroke)}
+.pill.live{color:var(--green)} .pill.fallback{color:var(--amber)} .pill.ok{color:var(--green)} .pill.warn{color:var(--rose)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.muted{color:var(--muted);font-size:13px}
+.list{display:grid;gap:10px}
+.item{padding:14px;border-radius:18px;background:rgba(127,127,127,.09);border:1px solid var(--stroke)}
+.item .hd{display:flex;gap:10px;align-items:flex-start}
+.item .date{font-size:12px;font-weight:700;color:var(--amber);min-width:48px;padding-top:3px}
+.item h3{margin:0;font-size:16px;line-height:1.3}
+.item p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(127,127,127,.14);border:1px solid var(--stroke);color:var(--muted)}
+.tag.free{color:var(--green)} .tag.nl{color:var(--cyan)} .tag.open{color:var(--green)} .tag.closed{color:var(--rose)}
+.item .lnk{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:none}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(127,127,127,.09);border:1px solid var(--stroke);cursor:pointer}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--cyan);flex:none}
+.check b{display:block;font-size:15px}
+.check span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
+.check.done b{text-decoration:line-through;opacity:.7}
+.progress{height:8px;border-radius:99px;background:rgba(127,127,127,.18);overflow:hidden;margin:8px 0 12px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+label.lbl{display:block;font-size:13px;color:var(--muted);margin:6px 0 6px}
+select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--glass2);color:var(--text);font-size:16px;appearance:none}
+pre.prompt{white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5;
+  padding:14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--stroke);margin:12px 0;color:var(--text)}
+html[data-theme="light"] pre.prompt{background:rgba(255,255,255,.6)}
+.shot{width:100%;height:auto;border-radius:18px;border:1px solid var(--stroke);display:block;background:#05080f}
+.callout{padding:12px 14px;border-radius:16px;border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.10);font-size:14px;line-height:1.45;margin-top:12px}
+.specs{display:grid;gap:10px;margin-top:14px}
+.spec{padding:14px;border-radius:18px;background:rgba(127,127,127,.09);border:1px solid var(--stroke)}
+.spec b{font-size:16px}.spec p{margin:4px 0;color:var(--muted);font-size:14px;line-height:1.45}.spec small{color:var(--cyan);font-size:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 0}
+nav.tabs{
+  position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-radius:24px;
+  background:color-mix(in srgb, var(--bg2) 70%, transparent);border:1px solid var(--stroke);
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--shadow);
+}
+nav.tabs button{border:0;background:transparent;color:var(--muted);padding:8px 2px 6px;border-radius:18px;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.active{background:var(--glass2);color:var(--text);box-shadow:inset 0 0 0 1px var(--stroke)}
+section.view{display:none;animation:fade .25s ease}
+section.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (min-width:820px){
+  nav.desk{display:flex} nav.tabs{display:none} body{padding-bottom:30px}
+  .hero h1{font-size:40px} .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+  <div class="logo">A</div>
+  <div class="brand">Atlas Signal<small>KC Northland home signal</small></div>
+  <div class="spacer"></div>
+  <nav class="desk" id="deskNav"></nav>
+  <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☀️ Light</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Your Northland, at a glance.</h1>
+    <p>Live weather and alerts, product recalls, kid outings for age 7, Missouri SNAP readiness, 1-tap home AI prompts, and the iOS 27 widgets.</p>
+  </div>
+
+  <!-- SIGNAL -->
+  <section class="view" id="v-signal" data-view="signal">
+    <div class="glass card">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="flex:1">Live KC Northland Signal</h2>
+        <span class="pill fallback" id="dataBadge"><span class="dot"></span><span id="dataBadgeText">Loading…</span></span>
+      </div>
+      <p class="cap" id="signalCap">Fetching Open-Meteo and National Weather Service…</p>
+      <div class="stats">
+        <div class="stat big"><div class="k">Now</div><div class="v" id="tNow">—</div><div class="s" id="tCond">—</div></div>
+        <div class="stat"><div class="k">Feels like</div><div class="v" id="tFeels">—</div><div class="s">Apparent temperature</div></div>
+        <div class="stat"><div class="k">Wind</div><div class="v" id="tWind">—</div><div class="s">mph</div></div>
+        <div class="stat"><div class="k">NWS alerts</div><div class="v" id="tAlerts" style="font-size:22px">—</div><div class="s" id="tAlertSub">Northland point 39.24, -94.58</div></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="rowline">
+        <button class="btn" id="refreshBtn">↻ Refresh Live</button>
+        <span class="muted" id="updatedAt"></span>
+      </div>
+    </div>
+
+    <div class="glass card">
+      <h2>CPSC recalls, Dec 1–17, 2026</h2>
+      <p class="cap">39 recalls were published from Dec 1 through Dec 17, 2026. The 10 below are household and kids recalls; open a notice for the full official details. Kids &amp; Toys means products made for children, plus toys.</p>
+      <div class="seg" id="recallSeg"></div>
+      <div class="list" id="recallList"></div>
+    </div>
+  </section>
+
+  <!-- OUTINGS -->
+  <section class="view" id="v-outings" data-view="outings">
+    <div class="glass card">
+      <h2>KC Kid Outings (Age 7)</h2>
+      <p class="cap">Northland and free or cheap first. Checked against venue sites on Mon Dec 21, 2026.</p>
+      <div class="seg" id="outingSeg"></div>
+      <div class="list" id="outingList"></div>
+      <div class="callout"><b>Note:</b> KC Parks' KC North Community Center at 1600 E 17th Terrace is <b>not</b> in the Northland, despite its name.</div>
+    </div>
+  </section>
+
+  <!-- SNAP -->
+  <section class="view" id="v-money" data-view="money">
+    <div class="glass card">
+      <h2>Missouri SNAP &amp; KC Money Help</h2>
+      <p class="cap">Informational only. No benefit amounts or account details. The checklist is saved only in this browser.</p>
+      <div class="seg" id="helpSeg"></div>
+      <div id="snapBlock">
+        <h3 style="margin:4px 0 2px;font-size:17px">SNAP readiness checklist</h3>
+        <p class="cap">Since Oct 1, 2026, Missouri DSS asks for documented proof of shelter costs, dependent care and countable resources. Proof is due only when FSD requests it, within 10 days.</p>
+        <div class="muted" id="checkCount"></div>
+        <div class="progress"><i id="checkBar"></i></div>
+        <div class="list" id="checkList"></div>
+        <div class="rowline"><button class="iconbtn" id="resetChecks">Reset checklist</button></div>
+      </div>
+      <div class="list" id="helpList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- PROMPTS -->
+  <section class="view" id="v-prompts" data-view="prompts">
+    <div class="glass card">
+      <h2>1-Tap Home AI Prompt Builder</h2>
+      <p class="cap">Pick a scenario and how much time you have, then copy the prompt into any AI chat.</p>
+      <label class="lbl" for="scenarioSel">Household scenario</label>
+      <select id="scenarioSel"></select>
+      <label class="lbl" style="margin-top:12px">Time I have</label>
+      <div class="seg" id="effortSeg"></div>
+      <pre class="prompt" id="promptOut"></pre>
+      <div class="rowline">
+        <button class="btn" id="copyBtn">⧉ Copy Prompt</button>
+        <span class="muted" id="copyMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDGETS -->
+  <section class="view" id="v-widgets" data-view="widgets">
+    <div class="glass card">
+      <h2>iOS 27 Widgets: Full Color vs. Tinted Liquid Glass</h2>
+      <p class="cap">The same three widgets in both Home Screen appearances.</p>
+      <div class="seg" id="widgetSeg"></div>
+      <img class="shot" id="widgetShot" src="./assets/atlas-signal-fullcolor.png" alt="Atlas Signal widgets in Full Color Liquid Glass">
+      <p class="muted" id="widgetCaption" style="margin-top:8px">Full Color Liquid Glass showcase</p>
+      <div class="specs">
+        <div class="spec"><b>Atlas Signal</b><p>Multi-lens widget with Signal, Outings and Recipes lenses. Tap the pills, or the footer on Small, to switch.</p><small>Small · Medium · Large · Lock Screen</small></div>
+        <div class="spec"><b>KC Spark Outing</b><p>Fixed to the Outings lens with source-checked KC and Northland kid outings. Tap Next to step through cards.</p><small>Small · Medium · Large · Lock Screen</small></div>
+        <div class="spec"><b>AI Recipe Card</b><p>Fixed to the Recipes lens with one-tap AI home prompts. Tap Next to step through cards.</p><small>Small · Medium · Large · Lock Screen</small></div>
+      </div>
+      <div class="callout" style="border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.10)">
+        <b>Deliverables:</b> No Mac needed: the Claude iOS Widget (<code>claude-widget/widget.js</code> and <code>widget.json</code>) installs on the iPhone through the Claude app's widgets. A SwiftUI WidgetKit package (<code>swiftui/</code>) is included for building with Xcode later. Both are bundled in <code>Atlas-Signal-Widgets.zip</code>.
+      </div>
+    </div>
+  </section>
+
+  <footer>Sources: Open-Meteo · National Weather Service · CPSC (saferproducts.gov) · Missouri DSS · venue websites</footer>
+</main>
+
+<nav class="tabs" id="tabNav"></nav>
+
+<script>
+(function(){
+"use strict";
+var VIEWS=[["signal","Signal","📡"],["outings","Outings","🧒"],["money","SNAP & Help","🧾"],["prompts","Prompts","✨"],["widgets","Widgets","📱"]];
+var RECALLS=[
+ {date:"Dec 17",product:"Preppy Goose Children's Pajama Sets",hazard:"Burn hazard; violate the mandatory flammability standard for children's sleepwear.",cat:"kids",url:"https://www.cpsc.gov/Recalls/2027/Preppy-Goose-Recalls-Childrens-Pajama-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-Hazard-Violate-Mandatory-Standard-for-Childrens-Sleepwear"},
+ {date:"Dec 17",product:"Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets",hazard:"Swing seats can detach, posing a fall hazard.",cat:"kids",url:"https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard"},
+ {date:"Dec 17",product:"LiCB Lithium CR1225 Button Cell and CR1632 Coin 3V Batteries",hazard:"Not in child-resistant packaging and missing Reese's Law warning labels; ingestion hazard.",cat:"household",url:"https://www.cpsc.gov/Recalls/2027/LiCB-Expands-Recall-of-Button-Cell-and-Coin-Batteries-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Federal-Statute-for-Child-Resistant-Packaging-of-Button-Cell-and-Coin-Batteries"},
+ {date:"Dec 17",product:"IMSGVIFO Roll-Up Bamboo Blinds",hazard:"Long operating cords and accessible inner cords; strangulation and entanglement hazard for children.",cat:"household",url:"https://www.cpsc.gov/Recalls/2027/ZZZTLI-Recalls-IMSGVIFO-Roll-Up-Bamboo-Blinds-Due-to-Risk-of-Serious-Injury-or-Death-from-Strangulation-and-Entanglement-Hazards-Violate-Federal-Regulations-for-Window-Coverings"},
+ {date:"Dec 17",product:"Bayue Roll-up Bamboo Blinds",hazard:"Long operating cords and accessible inner cords; strangulation and entanglement hazard for children.",cat:"household",url:"https://www.cpsc.gov/Recalls/2027/BAYUE-AC-Recalls-Roll-up-Blinds-Due-to-Risk-of-Serious-Injury-or-Death-from-Strangulation-and-Entanglement-Hazards-Violate-Federal-Regulations-for-Window-Coverings"},
+ {date:"Dec 10",product:"Rainbow Mystery Squishy Bun Toys",hazard:"Water beads inside expand larger than permitted; deadly ingestion hazard.",cat:"kids",url:"https://cpsc.gov/Recalls/2027/The-T-Shirt-Guys-Recalls-Squishy-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Water-Bead-Ingestion-Violate-Mandatory-Standard-for-Toys"},
+ {date:"Dec 10",product:"SHEIN Magnetic Sensory Fidget Ball Sets",hazard:"High-powered magnets; deadly ingestion hazard to children.",cat:"kids",url:"https://cpsc.gov/Recalls/2027/SHEIN-Distribution-Corporation-Recalls-Magnetic-Balls-Due-to-Risk-of-Serious-Injury-or-Death-from-Magnet-Ingestion-Violate-Mandatory-Standard-for-Toys"},
+ {date:"Dec 10",product:"\"I Spy a Fly!\" Board Books",hazard:"The fly's wings on the last page can detach when pulled; choking hazard to small children.",cat:"kids",url:"https://cpsc.gov/Recalls/2027/Make-Believe-Ideas-Recalls-I-Spy-a-Fly-Board-Books-Due-to-Choking-Hazard"},
+ {date:"Dec 10",product:"Nutribullet 600 and 900 Series Personal Blenders (about 31.5 million)",hazard:"Can over-pressurize and forcibly separate; burn and laceration hazards.",cat:"household",url:"https://cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards"},
+ {date:"Dec 3",product:"Harppa 4-in-1 Convertible High Chairs",hazard:"Sold without the required attached restraint; fall and entrapment hazards.",cat:"kids",url:"https://cpsc.gov/Recalls/2027/Harppa-Expands-Recall-of-Convertible-High-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-and-Entrapment-Hazards-Violate-Mandatory-Standard-for-High-Chairs"}
+];
+var OUTINGS=[
+ {name:"Variety KC Inclusive Park",where:"1 NW Teal Rising Way, Riverside, MO 64150",cost:"Free",when:"Soft opening today, Mon Dec 21, 3:30–4:30 PM CT",note:"Inclusive and adaptive playground. Official materials do not list a zip line.",free:true,northland:true,openToday:true,source:"https://varietykc.org/project/city-of-riverside/"},
+ {name:"Penguin Park Playground",where:"4101 NE Vivion Rd, Kansas City, MO 64119",cost:"Free",when:"5 AM – midnight daily",note:"Outdoor. A phased playground resurfacing project began mid-October; parts of the park reopen as each phase finishes. New equipment is due Jan 25, 2027.",free:true,northland:true,openToday:true,source:"https://kcparks.org/places/penguin-park-playground/"},
+ {name:"Mid-Continent Public Library, Northland branches",where:"Woodneath (8900 NE Flintlock Rd), Boardwalk, Antioch (Gladstone)",cost:"Free",when:"Mon–Thu 9 AM – 9 PM, Fri 9 AM – 6 PM, Sat 10 AM – 6 PM, Sun 1 – 5 PM",note:"Kids programs, storytimes and indoor reading. Check holiday hours around Christmas.",free:true,northland:true,openToday:true,source:"https://www.mymcpl.org/locations/woodneath"},
+ {name:"Kaleidoscope at Crown Center",where:"288 E. 25th St, Kansas City, MO 64108",cost:"Free",when:"Tue–Sat, five 50-minute sessions a day, 9:45 AM – 3:35 PM",note:"Art-making studio for kids 14 and under. Closed Sundays and Mondays, so closed today. Families under 15 people can walk in; check the session schedule at hallmarkkaleidoscope.com.",free:true,northland:false,openToday:false,source:"https://hallmarkkaleidoscope.com/visit-us/"},
+ {name:"Deanna Rose Children's Farmstead",where:"13800 Switzer Rd, Overland Park, KS",cost:"$5 in season",when:"Season runs April 1 – Oct 31",note:"Closed for the season; reopens April 1, 2027.",free:false,northland:false,openToday:false,source:"https://www.opkansas.gov/deanna-rose-childrens-farmstead"}
+];
+var SNAP_DOCS=[
+ {group:"Shelter costs",items:"Current lease or rental agreement signed by the landlord; rent receipt with landlord contact, amount and date; latest mortgage or property tax statement; recent utility bills (electric, gas, water, sewer, trash, heating fuel)."},
+ {group:"Dependent care",items:"Itemized statement or receipt from a licensed childcare provider; signed statement from an independent caregiver with hours and amounts; cancelled checks or electronic payment receipts."},
+ {group:"Countable resources",items:"Most recent bank statements; written statements from financial institutions confirming balance and ownership; records of other liquid assets."},
+ {group:"No formal lease or receipt",items:"A signed written statement from the person paid, with their name, phone, address, amount paid and frequency, is acceptable."}
+];
+var HELP=[
+ {title:"Missouri DSS Family Support Division: SNAP verification",detail:"Since Oct 1, 2026, documented proof is required for shelter costs, dependent care and countable resources at application, recertification, or when adding a person. Proof is due only when FSD requests it, within 10 days.",cats:["snap"],href:"https://dss.mo.gov/food-assistance/snap-verification",site:"dss.mo.gov"},
+ {title:"United Way 211",detail:"Call 211 or use 211KC.org, 24/7, to reach a resource specialist who can find local help with rent, utilities, food and more.",cats:["utility","food","snap"],href:"https://www.unitedwaygkc.org/211",site:"unitedwaygkc.org"},
+ {title:"Community Action Agency of Greater Kansas City (LIHEAP)",detail:"Local agency for energy assistance applications, including Missouri LIHEAP heating help.",cats:["utility"],href:"https://www.caagkc.org",site:"caagkc.org"},
+ {title:"Harvesters Community Food Network",detail:"Regional food bank; use its site to find nearby food pantries and mobile distributions.",cats:["food"],href:"https://www.harvesters.org",site:"harvesters.org"}
+];
+var SCENARIOS={
+ fridge:{label:"Stretch what's in the fridge",goal:"Plan meals that use up what is already in the fridge and pantry before buying anything new.",output:"a meal plan for the days ahead, a short list of only the missing staples if any, and storage tips to keep leftovers safe",paste:"What's on hand:\n[list fridge and pantry items here]"},
+ activity:{label:"15-min indoor activity for a 7-year-old",goal:"Come up with an indoor activity for a 7-year-old in first grade using ordinary household items.",output:"2 or 3 activity ideas, each with materials, simple steps, and one way to make it easier or harder",paste:"Supplies I have:\n[list household items here]"},
+ flyer:{label:"Turn school flyer into calendar + checklist",goal:"Turn the text of a school flyer I paste below into dates and to-dos.",output:"a dated list of events with times, a checklist of forms, payments or items to bring, and anything with a deadline flagged",paste:"Flyer text:\n[paste the flyer text here]"},
+ grocery:{label:"Compare grocery prices on a tight week",goal:"Compare grocery prices for this week's list and find the lowest-cost way to cover it.",output:"a table of items with the cheapest option, swaps that save money, and the estimated total, clearly marked as an estimate",paste:"Shopping list and prices I've seen:\n[paste items and prices here]"}
+};
+var EFFORT={"5":"Keep it to about 5 minutes of my time: give the shortest useful answer.","15":"I have about 15 minutes: give a focused answer with a few options.","30":"I have about 30 minutes: give a fuller plan with steps I can follow."};
+var FALLBACK={temp:49.5,feels:43.4,wind:13.7,code:3,alerts:0,days:[{day:"Mon Dec 21",high:57.6,low:33.9},{day:"Tue Dec 22",high:64.5,low:42.2},{day:"Wed Dec 23",high:42.2,low:24.5}],label:"Verified reading, Mon Dec 21, 2026, 12:15 PM CT"};
+var WMO={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// Theme
+var theme="dark"; try{theme=localStorage.getItem("atlasSignalTheme")||"dark"}catch(e){}
+function applyTheme(){document.documentElement.setAttribute("data-theme",theme);$("themeBtn").textContent=theme==="dark"?"☀️ Light":"🌙 Dark";
+  var m=document.querySelector('meta[name="theme-color"]'); if(m)m.setAttribute("content",theme==="dark"?"#070b14":"#e8eef7");}
+$("themeBtn").onclick=function(){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("atlasSignalTheme",theme)}catch(e){}applyTheme()};
+applyTheme();
+
+// Navigation
+var current="signal";
+function navHTML(withIcon){return VIEWS.map(function(v){return '<button data-go="'+v[0]+'">'+(withIcon?'<span class="ic">'+v[2]+'</span>':'')+v[1]+'</button>'}).join("")}
+$("deskNav").innerHTML=navHTML(false); $("tabNav").innerHTML=navHTML(true);
+function show(v){ if(!document.getElementById("v-"+v)) v="signal"; current=v;
+  document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("active",s.dataset.view===v)});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.classList.toggle("active",b.dataset.go===v)});
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]"); if(b) show(b.dataset.go)});
+show((location.hash||"#signal").slice(1));
+
+// Segmented helper
+function seg(el,opts,val,cb){ el.innerHTML=opts.map(function(o){return '<button data-v="'+o[0]+'" class="'+(o[0]===val?"active":"")+'">'+o[1]+(o[2]!=null?'<span class="n">'+o[2]+'</span>':'')+'</button>'}).join("");
+  el.onclick=function(e){var b=e.target.closest("button"); if(!b)return; el.querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b)}); cb(b.dataset.v)};}
+
+// SIGNAL live data
+var OM="https://api.open-meteo.com/v1/forecast?latitude=39.24&longitude=-94.58&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America/Chicago&forecast_days=3";
+var NWS="https://api.weather.gov/alerts/active?point=39.24,-94.58";
+function fmtDay(iso){var d=new Date(iso+"T12:00:00");return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
+function renderSignal(s,live,alertInfo){
+  $("tNow").textContent=s.temp.toFixed(1)+"°F"; $("tCond").textContent=WMO[s.code]||"Conditions unavailable";
+  $("tFeels").textContent=s.feels.toFixed(1)+"°F"; $("tWind").textContent=s.wind.toFixed(1);
+  var a=$("tAlerts");
+  if(alertInfo==null){a.innerHTML='<span class="pill fallback">NWS unavailable</span>';$("tAlertSub").textContent="Could not reach the National Weather Service";}
+  else if(alertInfo.count===0){a.innerHTML='<span class="pill ok"><span class="dot"></span>None active</span>';$("tAlertSub").textContent="No active alerts for the KC Northland point";}
+  else{a.innerHTML='<span class="pill warn"><span class="dot"></span>'+alertInfo.count+' active</span>';$("tAlertSub").textContent=alertInfo.headline||"";}
+  var all=s.days.map(function(d){return d.high}).concat(s.days.map(function(d){return d.low}));
+  var mx=Math.max.apply(null,all), mn=Math.min.apply(null,all), span=Math.max(1,mx-mn);
+  $("days").innerHTML=s.days.map(function(d){var h=18+50*(d.high-mn)/span, l=18+50*(d.low-mn)/span;
+    return '<div class="day"><div class="d">'+esc(d.day)+'</div><div class="bars"><i class="hi" style="height:'+h+'px" title="High"></i><i class="lo" style="height:'+l+'px" title="Low"></i></div><div class="hl"><b>'+d.high.toFixed(0)+'°</b> / <span>'+d.low.toFixed(0)+'°</span></div></div>'}).join("");
+  var badge=$("dataBadge"); badge.className="pill "+(live?"live":"fallback");
+  $("dataBadgeText").textContent=live?"LIVE":"Saved reading";
+  $("signalCap").textContent=live?("Live from Open-Meteo"+(s.time?(", reading for "+s.time):"")+" and the National Weather Service."):("Live data could not be loaded, so this shows the "+FALLBACK.label.toLowerCase()+".");
+}
+function loadSignal(){
+  $("refreshBtn").disabled=true; $("dataBadgeText").textContent="Loading…";
+  var om=fetch(OM,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("om");return r.json()});
+  var nw=fetch(NWS,{cache:"no-store",headers:{"Accept":"application/geo+json"}}).then(function(r){if(!r.ok)throw new Error("nws");return r.json()}).catch(function(){return null});
+  Promise.all([om.then(function(d){return d},function(){return null}),nw]).then(function(res){
+    var d=res[0], n=res[1]; var alertInfo=null;
+    if(n&&n.features){alertInfo={count:n.features.length,headline:n.features[0]&&n.features[0].properties?n.features[0].properties.headline:""}}
+    if(d&&d.current){
+      var days=d.daily.time.map(function(t,i){return {day:fmtDay(t),high:d.daily.temperature_2m_max[i],low:d.daily.temperature_2m_min[i]}});
+      var t=d.current.time? new Date(d.current.time).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" CT":"";
+      renderSignal({temp:d.current.temperature_2m,feels:d.current.apparent_temperature,wind:d.current.wind_speed_10m,code:d.current.weather_code,days:days,time:t},true,alertInfo);
+    } else {
+      renderSignal({temp:FALLBACK.temp,feels:FALLBACK.feels,wind:FALLBACK.wind,code:FALLBACK.code,days:FALLBACK.days},false,alertInfo||{count:FALLBACK.alerts});
+    }
+    $("updatedAt").textContent="Checked "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" CT";
+    $("refreshBtn").disabled=false;
+  });
+}
+$("refreshBtn").onclick=loadSignal; loadSignal();
+
+// Recalls
+function renderRecalls(f){var list=RECALLS.filter(function(r){return f==="all"||r.cat===f});
+  $("recallList").innerHTML=list.map(function(r){return '<div class="item"><div class="hd"><div class="date">'+r.date+'</div><div style="flex:1"><h3>'+esc(r.product)+'</h3><p>'+esc(r.hazard)+'</p><div class="tags"><span class="tag">'+(r.cat==="kids"?"Kids &amp; Toys":"Household")+'</span></div><a class="lnk" href="'+r.url+'" target="_blank" rel="noopener">Official CPSC notice ↗</a></div></div></div>'}).join("")}
+seg($("recallSeg"),[["all","All",RECALLS.length],["kids","Kids & Toys",RECALLS.filter(function(r){return r.cat==="kids"}).length],["household","Household",RECALLS.filter(function(r){return r.cat==="household"}).length]],"all",renderRecalls); renderRecalls("all");
+
+// Outings
+function renderOutings(f){var list=OUTINGS.filter(function(o){return f==="all"?true:f==="free"?o.free:f==="northland"?o.northland:o.openToday});
+  $("outingList").innerHTML=list.length?list.map(function(o){return '<div class="item"><div class="hd"><div style="flex:1"><h3>'+esc(o.name)+'</h3><p>📍 '+esc(o.where)+'</p><p>🕒 '+esc(o.when)+'</p><p>'+esc(o.note)+'</p><div class="tags"><span class="tag'+(o.free?" free":"")+'">'+esc(o.cost)+'</span>'+(o.northland?'<span class="tag nl">Northland</span>':'')+'<span class="tag '+(o.openToday?"open":"closed")+'">'+(o.openToday?"Open today":"Not open today")+'</span></div><a class="lnk" href="'+o.source+'" target="_blank" rel="noopener">Venue source ↗</a></div></div></div>'}).join(""):'<p class="muted">No outings match this filter.</p>'}
+seg($("outingSeg"),[["all","All"],["free","Free"],["northland","Northland"],["today","Open Today"]],"all",renderOutings); renderOutings("all");
+
+// SNAP checklist
+var CK="atlasSignalSnapChecklist", checks={}; try{checks=JSON.parse(localStorage.getItem(CK)||"{}")||{}}catch(e){}
+function renderChecks(){ $("checkList").innerHTML=SNAP_DOCS.map(function(d,i){var on=!!checks[i];return '<label class="check'+(on?" done":"")+'"><input type="checkbox" data-i="'+i+'"'+(on?" checked":"")+'><div><b>'+esc(d.group)+'</b><span>'+esc(d.items)+'</span></div></label>'}).join("");
+  var n=SNAP_DOCS.filter(function(_,i){return checks[i]}).length; $("checkCount").textContent=n+" of "+SNAP_DOCS.length+" ready"; $("checkBar").style.width=(100*n/SNAP_DOCS.length)+"%";}
+$("checkList").addEventListener("change",function(e){var i=e.target.dataset.i; if(i==null)return; checks[i]=e.target.checked; try{localStorage.setItem(CK,JSON.stringify(checks))}catch(err){} renderChecks()});
+$("resetChecks").onclick=function(){checks={};try{localStorage.removeItem(CK)}catch(e){}renderChecks()}; renderChecks();
+function renderHelp(f){ $("snapBlock").style.display=(f==="all"||f==="snap")?"":"none";
+  var list=HELP.filter(function(h){return f==="all"||h.cats.indexOf(f)>=0});
+  $("helpList").innerHTML=list.map(function(h){return '<div class="item"><h3>'+esc(h.title)+'</h3><p>'+esc(h.detail)+'</p><a class="lnk" href="'+h.href+'" target="_blank" rel="noopener">'+esc(h.site)+' ↗</a></div>'}).join("")}
+seg($("helpSeg"),[["all","All"],["snap","SNAP Readiness"],["utility","Utility & Rent"],["food","Food"]],"all",renderHelp); renderHelp("all");
+
+// Prompts
+var scenario="fridge", effort="15";
+$("scenarioSel").innerHTML=Object.keys(SCENARIOS).map(function(k){return '<option value="'+k+'">'+esc(SCENARIOS[k].label)+'</option>'}).join("");
+function buildPrompt(){var sc=SCENARIOS[scenario];return ["Goal: "+sc.goal,EFFORT[effort],"Please give me "+sc.output+".","Use only what I tell you here; if something is missing, ask me before assuming. Keep food and basic household needs first.",sc.paste].join("\n\n")}
+function renderPrompt(){$("promptOut").textContent=buildPrompt();$("copyMsg").textContent=""}
+$("scenarioSel").onchange=function(){scenario=this.value;renderPrompt()};
+seg($("effortSeg"),[["5","5 min"],["15","15 min"],["30","30 min"]],"15",function(v){effort=v;renderPrompt()}); renderPrompt();
+function flash(msg){$("copyMsg").textContent=msg; setTimeout(function(){if($("copyMsg").textContent===msg)$("copyMsg").textContent=""},2200)}
+$("copyBtn").onclick=function(){var txt=buildPrompt();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);flash(ok?"Copied!":"Press and hold the prompt to copy")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash("Copied!")},fallback)}else fallback();
+  var b=$("copyBtn"), old=b.textContent; b.textContent="✓ Copied!"; setTimeout(function(){b.textContent=old},1800);
+};
+
+// Widgets
+seg($("widgetSeg"),[["full","Full Color"],["tinted","iOS 27 Tinted Liquid Glass"]],"full",function(v){
+  var img=$("widgetShot");
+  if(v==="full"){img.src="./assets/atlas-signal-fullcolor.png";img.alt="Atlas Signal widgets in Full Color Liquid Glass";$("widgetCaption").textContent="Full Color Liquid Glass showcase"}
+  else{img.src="./assets/atlas-signal-tinted.png";img.alt="Atlas Signal widgets in iOS 27 Tinted Liquid Glass";$("widgetCaption").textContent="iOS 27 Tinted Liquid Glass showcase"}
+});
+["./assets/atlas-signal-tinted.png"].forEach(function(s){var i=new Image();i.src=s});
+})();
+</script>
+</body>
+</html>
