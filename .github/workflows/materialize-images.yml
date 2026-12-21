@@ -1,0 +1,25 @@
+name: Materialize widget preview images
+on:
+  push:
+    branches: [main]
+    paths: ["assets/*.b64", ".github/workflows/materialize-images.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for n in fullcolor tinted; do
+            base64 -d "assets/atlas-signal-$n.png.b64" > "assets/atlas-signal-$n.png"
+          done
+          file assets/*.png
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.png
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Add decoded widget preview PNGs"
+          git push
